@@ -1,0 +1,47 @@
+# Semantic Normalization Framework Configuration
+
+# Model Configuration
+model:
+  name: "sentence-transformers/all-MiniLM-L6-v2"  # Lightweight model for fast inference
+  embedding_dim: 384  # Dimension of the embedding vectors
+  device: "cpu"  # Options: 'cpu', 'cuda', 'mps'
+
+# Vector Database Configuration
+vector_db:
+  collection_name: "normalization_corpus"
+  metric_type: "COSINE"  # Options: 'L2', 'IP', 'COSINE'
+  index_type: "FLAT"  # Simple flat index for small datasets
+  db_path: "./data/milvus_lite.db"
+
+# Corpus Configuration
+corpus:
+  path: "./corpus"
+  file_pattern: "*.md"
+  template_path: "./corpus/_template.md"
+
+# Normalization Configuration
+normalization:
+  similarity_threshold: 0.85  # Minimum cosine similarity for a match (0.0 to 1.0)
+  top_k: 5  # Number of top similar candidates to retrieve
+  batch_size: 32  # Batch size for embedding generation
+
+# Clustering Configuration (for unmatched values)
+clustering:
+  algorithm: "DBSCAN"  # Options: 'DBSCAN', 'KMeans', 'AgglomerativeClustering'
+  eps: 0.15  # DBSCAN epsilon parameter (distance threshold)
+  min_samples: 2  # DBSCAN minimum samples in neighborhood
+  n_clusters: 10  # KMeans number of clusters (if using KMeans)
+  linkage: "average"  # AgglomerativeClustering linkage (if using Agglomerative)
+
+# Output Configuration
+output:
+  unmatched_log_path: "./output/unmatched_values.csv"
+  cluster_report_path: "./output/cluster_report.json"
+  normalized_data_path: "./output/normalized_data.csv"
+  create_backup: true
+
+# Logging Configuration
+logging:
+  level: "INFO"  # Options: 'DEBUG', 'INFO', 'WARNING', 'ERROR'
+  log_file: "./logs/normalization.log"
+  console_output: true
